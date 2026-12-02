@@ -1,0 +1,111 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 1085: Planar and High-Dimensional Unit-Distance Lower Bounds"
+  description: >-
+    A self-contained Lean 4 / Mathlib formalization of the two classical lower bounds for
+    Erdős Problem 1085 on the maximum number f_d(n) of unit-distance pairs determined by n
+    points in ℝ^d: (1) Erdős's 1946 planar lower bound f_2(n) > n^(1 + c / log log n) for
+    some c > 0 and all sufficiently large n, proved via Gaussian-integer splitting of primes
+    p ≡ 1 (mod 4), a Lebesgue-measure Gauss circle estimate, Mertens' theorem for p ≡ 1 (mod 4),
+    and a scaled integer-lattice construction; and (2) Lenz's 1955 high-dimensional lower bound
+    f_d(n) ≥ ((⌊d/2⌋ - 1) / (2 * ⌊d/2⌋)) n^2 - C for all d ≥ 4 (with explicit constant
+    C = ⌊d/2⌋ / 8), proved via balanced Turán placement on ⌊d/2⌋ pairwise orthogonal circles
+    of radius 1/√2. Both statements match Erdos1085.erdos_1085.variants.lower_d2 and
+    Erdos1085.erdos_1085.variants.lower_d4_lenz in google-deepmind/formal-conjectures.
+  authors:
+    - "Drew Garman"
+  license: "MIT"
+  responsible_maintainers:
+    - "Drew Garman"
+
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C10", "05C35", "11N05"]
+
+sources:
+  - title: "On sets of distances of n points"
+    authors:
+      - "Paul Erdős"
+    type: "article"
+    location: "Amer. Math. Monthly 53 (1946), 248-250"
+    relationship: "formalizes"
+    note: "Formalizes the planar unit-distance lower bound f_2(n) > n^(1 + c / log log n)."
+    author_endorsement: "n/a"
+  - title: "Zur Zerlegung von Punktmengen in solche kleineren Durchmessers"
+    authors:
+      - "Hanfried Lenz"
+    type: "article"
+    location: "Arch. Math. 6 (1955), 413-416"
+    relationship: "formalizes"
+    note: "Formalizes Lenz's orthogonal-circle lower bound f_d(n) ≥ ((p - 1)/(2p)) n^2 - O(1) for d ≥ 4 with p = ⌊d/2⌋."
+    author_endorsement: "n/a"
+  - title: "Erdős Problem 1085 (Formal Conjectures statements lower_d2 and lower_d4_lenz)"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "problem-list curator"
+      - name: "The Formal Conjectures Authors"
+        role: "statement formalizer"
+    id: "https://www.erdosproblems.com/1085"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1085.lean"
+    relationship: "adapts"
+    note: "Inlines unitDistNum and f directly on top of Mathlib so Challenge.lean depends exclusively on Mathlib."
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Proves both Erdos1085.erdos_1085.variants.lower_d2 (d = 2) and
+    Erdos1085.erdos_1085.variants.lower_d4_lenz (all d ≥ 4) completely with zero sorries
+    and only standard Lean axioms [propext, Classical.choice, Quot.sound]. Other variants
+    in FormalConjectures/ErdosProblems/1085.lean (upper_d2, lower_d3, upper_d3, upper_d4_erdos,
+    and upper_lower_d5_odd) are outside scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "Lean 4 / Mathlib interactive proof development"
+      tool_setup: "AI-assisted proof engineering verified with Lean 4 kernel and Mathlib"
+  notes: >-
+    Statement definitions and theorem signatures were audited line-by-line against upstream
+    FormalConjectures/ErdosProblems/1085.lean; all proofs are machine-checked by Lean's kernel.
+
+fidelity:
+  divergences: >-
+    None in mathematical meaning. The upstream notation ℝ^d is expanded to
+    EuclideanSpace ℝ (Fin d), and the definitions unitDistNum and f from
+    FormalConjecturesForMathlib are inlined verbatim into Challenge.lean (and Erdos1085/Defs.lean)
+    so Challenge.lean depends exclusively on Mathlib.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Drew Garman"
+  notes: >-
+    Verified exact statement correspondence against FormalConjectures/ErdosProblems/1085.lean,
+    confirmed zero warnings/errors under lake --wfail build, and verified #print axioms
+    reports only [propext, Classical.choice, Quot.sound].
+
+alignment:
+  namespace: "Erdos1085"
+  statements:
+    - source: "Erdős (1946) / FormalConjectures 1085.lean lower_d2"
+      lean: "Erdos1085.erdos_1085.variants.lower_d2"
+      module: "Erdos1085.LowerD2"
+      status: "proved"
+      note: "Exact match to upstream signature; proved via Gaussian integers and scaled lattice."
+    - source: "Lenz (1955) / FormalConjectures 1085.lean lower_d4_lenz"
+      lean: "Erdos1085.erdos_1085.variants.lower_d4_lenz"
+      module: "Erdos1085.LowerD4Lenz"
+      status: "proved"
+      note: "Exact match to upstream signature; proved with explicit constant C = ⌊d/2⌋ / 8."
+
+acknowledgements: "Built with Lean 4 and Mathlib."
